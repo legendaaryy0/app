@@ -1,0 +1,94 @@
+/* Solo Leveling - App Specific Styles */
+
+/* Smooth scroll behavior */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Lenis smooth scroll */
+html.lenis {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+.lenis.lenis-scrolling iframe {
+  pointer-events: none;
+}
+
+/* Hide scrollbar for cleaner look while maintaining functionality */
+body::-webkit-scrollbar {
+  width: 4px;
+}
+
+body::-webkit-scrollbar-track {
+  background: #05060B;
+}
+
+body::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #7B61FF 0%, #00F0FF 100%);
+  border-radius: 2px;
+}
+
+/* Selection color */
+::selection {
+  background: rgba(123, 97, 255, 0.25);
+  color: #F2F5FF;
+}
+
+/* Focus styles */
+*:focus-visible {
+  outline: 2px solid #7B61FF;
+  outline-offset: 2px;
+}
+
+/* Prevent text selection on interactive elements */
+.solo-checkbox,
+.toggle-chip,
+.solo-btn,
+.solo-btn-cyan {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Responsive adjustments */
+@media (max-width: 640px) {
+  .solo-panel,
+  .solo-panel-cyan {
+    border-radius: 0.625rem;
+  }
+}
+
+/* Pin spacer fix for mobile */
+.pin-spacer {
+  pointer-events: none !important;
+}
+
+.pin-spacer > * {
+  pointer-events: auto !important;
+}
+
+/* Ensure proper z-index stacking */
+section {
+  will-change: transform;
+}
+
+/* Fix for iOS Safari */
+@supports (-webkit-touch-callout: none) {
+  .solo-panel,
+  .solo-panel-cyan {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background: rgba(11, 14, 20, 0.98);
+  }
+}
